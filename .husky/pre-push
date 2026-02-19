@@ -1,0 +1,2 @@
+#!/bin/sh
+cd dms-frontend && npx tsc --noEmit
