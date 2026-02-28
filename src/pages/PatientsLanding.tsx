@@ -1,7 +1,6 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Shield } from "lucide-react";
-import type { Dentist } from "@/features/patients/components/DentistCard";
 import Navbar from "@/features/patients/components/Navbar";
 import SearchInput from "@/features/patients/components/SearchInput";
 import DentistCardSkeleton from "@/features/patients/components/DentistCardSkeleton";
@@ -13,31 +12,19 @@ import TestimonialsSection from "@/features/patients/components/TestimonialsSect
 import CallToActionSection from "@/features/patients/components/CallToAction";
 import FooterSection from "@/features/patients/components/FooterSection";
 import { useDebounce } from "@/features/patients/hooks/useDebounce";
-
-const MOCK_DENTISTS: Dentist[] = [
-    { id: "1", name: "Sarah Mitchell", clinic: "Bright Smile Dental Clinic", specialty: "Orthodontics", rating: 4.9 },
-    { id: "2", name: "James Carter", clinic: "Downtown Family Dentistry", specialty: "General Dentistry", rating: 4.7 },
-    { id: "3", name: "Emily Chen", clinic: "Pearl White Dental Care", specialty: "Cosmetic Dentistry", rating: 4.8 },
-    { id: "4", name: "Michael Johnson", clinic: "Sunrise Dental Studio", specialty: "Pediatric Dentistry", rating: 4.6 },
-    { id: "5", name: "Olivia Brown", clinic: "Cityview Dental Health", specialty: "Periodontics", rating: 4.9 },
-    { id: "6", name: "David Lee", clinic: "Harmony Dental Practice", specialty: "Endodontics", rating: 4.5 },
-];
+import { useDentists } from "@/features/patients/hooks/useDoctors";
 
 export const PatientsLanding = () => {
     const [query, setQuery] = useState("");
     const debouncedQuery = useDebounce(query, 300)
 
+
     const handleSearch = (value: string) => {
         setQuery(value);
     };
+    const { data, isLoading } = useDentists(debouncedQuery)
+    const dentists = data?.data || []
 
-    const filtered = useMemo(() => {
-        if (!debouncedQuery.trim()) return [];
-        const q = debouncedQuery.toLowerCase();
-        return MOCK_DENTISTS.filter((d) => d.name.toLowerCase().includes(q));
-    }, [debouncedQuery]);
-
-    const isLoading = query !== debouncedQuery;
     const showResults = query.trim().length > 0;
 
     return (
@@ -78,7 +65,9 @@ export const PatientsLanding = () => {
             <div className="mx-auto max-w-3xl px-5 py-8">
                 {showResults && (
                     <p className="mb-4 text-sm text-muted-foreground">
-                        {isLoading ? "Searching…" : `${filtered.length} result${filtered.length !== 1 ? "s" : ""} found`}
+                        {isLoading
+                            ? "Searching…"
+                            : `${dentists.length} result${dentists.length !== 1 ? "s" : ""} found`}
                     </p>
                 )}
 
@@ -88,9 +77,9 @@ export const PatientsLanding = () => {
                             <DentistCardSkeleton key={i} />
                         ))}
                     </div>
-                ) : showResults && filtered.length > 0 ? (
+                ) : showResults && dentists.length > 0 ? (
                     <div className="space-y-3">
-                        {filtered.map((dentist, i) => (
+                        {dentists.map((dentist, i) => (
                             <DentistCard key={dentist.id} dentist={dentist} index={i} />
                         ))}
                     </div>
