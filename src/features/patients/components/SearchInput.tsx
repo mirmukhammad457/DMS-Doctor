@@ -18,7 +18,7 @@ const SearchInput = ({ value, onChange }: SearchInputProps) => {
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Search by dentist name…"
-                className="w-full rounded-2xl border border-border bg-background py-4 pl-12 pr-12 text-base text-foreground placeholder:text-muted-foreground shadow-search transition-all duration-200 focus:border-primary focus:shadow-search-focus focus:outline-none"
+                className="w-full rounded-2xl border border-border bg-white py-4 pl-12 pr-12 text-base text-foreground placeholder:text-muted-foreground shadow-search transition-all duration-200 focus:border-primary focus:shadow-search-focus focus:outline-none"
             />
             {value && (
                 <button

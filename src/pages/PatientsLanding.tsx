@@ -7,6 +7,12 @@ import SearchInput from "@/features/patients/components/SearchInput";
 import DentistCardSkeleton from "@/features/patients/components/DentistCardSkeleton";
 import DentistCard from "@/features/patients/components/DentistCard";
 import EmptyState from "@/features/patients/components/EmptyState";
+import HowItWorksSection from "@/features/patients/components/HowItWorksSection";
+import FeaturedDentistsSection from "@/features/patients/components/FeaturedDentistSection";
+import TestimonialsSection from "@/features/patients/components/TestimonialsSection";
+import CallToActionSection from "@/features/patients/components/CallToAction";
+import FooterSection from "@/features/patients/components/FooterSection";
+import { useDebounce } from "@/features/patients/hooks/useDebounce";
 
 const MOCK_DENTISTS: Dentist[] = [
     { id: "1", name: "Sarah Mitchell", clinic: "Bright Smile Dental Clinic", specialty: "Orthodontics", rating: 4.9 },
@@ -17,31 +23,27 @@ const MOCK_DENTISTS: Dentist[] = [
     { id: "6", name: "David Lee", clinic: "Harmony Dental Practice", specialty: "Endodontics", rating: 4.5 },
 ];
 
-const PatientsLanding = () => {
+export const PatientsLanding = () => {
     const [query, setQuery] = useState("");
-    const [isLoading, setIsLoading] = useState(false);
+    const debouncedQuery = useDebounce(query, 300)
 
     const handleSearch = (value: string) => {
         setQuery(value);
-        if (value && !query) {
-            setIsLoading(true);
-            setTimeout(() => setIsLoading(false), 800);
-        }
     };
 
     const filtered = useMemo(() => {
-        if (!query.trim()) return [];
-        const q = query.toLowerCase();
+        if (!debouncedQuery.trim()) return [];
+        const q = debouncedQuery.toLowerCase();
         return MOCK_DENTISTS.filter((d) => d.name.toLowerCase().includes(q));
-    }, [query]);
+    }, [debouncedQuery]);
 
+    const isLoading = query !== debouncedQuery;
     const showResults = query.trim().length > 0;
 
     return (
         <div className="min-h-screen bg-background">
             <Navbar />
 
-            {/* Hero */}
             <div className="bg-hero-gradient pb-8 pt-12 sm:pb-12 sm:pt-20">
                 <div className="mx-auto max-w-3xl px-5 text-center">
                     <motion.div
@@ -58,7 +60,7 @@ const PatientsLanding = () => {
                             <span className="text-primary">Dentist</span>
                         </h1>
                         <p className="mx-auto mt-3 max-w-lg text-base text-muted-foreground sm:text-lg">
-                            Search dentists by first or last name and book your appointment instantly
+                            Search dentists by first or last name and book your appointment right away
                         </p>
                     </motion.div>
 
@@ -73,7 +75,6 @@ const PatientsLanding = () => {
                 </div>
             </div>
 
-            {/* Results */}
             <div className="mx-auto max-w-3xl px-5 py-8">
                 {showResults && (
                     <p className="mb-4 text-sm text-muted-foreground">
@@ -97,15 +98,20 @@ const PatientsLanding = () => {
                     <EmptyState hasSearched={showResults} />
                 )}
 
-                {/* Trust bar */}
                 <div className="mt-16 flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
                     <span>🔒 HIPAA Compliant</span>
                     <span>⭐ 10,000+ Reviews</span>
                     <span>✓ Licensed Dentists Only</span>
                 </div>
             </div>
+
+            <HowItWorksSection />
+            <FeaturedDentistsSection />
+            <TestimonialsSection />
+            <CallToActionSection />
+            <FooterSection />
         </div>
     );
 };
 
-export default PatientsLanding;
+

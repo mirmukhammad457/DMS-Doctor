@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import { ROUTES } from "@/shared/constants/routes";
-import PatientsLanding from "@/pages/PatientsLanding";
 import NotFound from "@/pages/NotFound";
+import { PatientsLanding } from "@/pages/PatientsLanding";
 
 
 export const router = createBrowserRouter([
