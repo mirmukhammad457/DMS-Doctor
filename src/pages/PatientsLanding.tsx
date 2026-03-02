@@ -8,7 +8,6 @@ import DentistCard from "@/features/patients/components/DentistCard";
 import EmptyState from "@/features/patients/components/EmptyState";
 import HowItWorksSection from "@/features/patients/components/HowItWorksSection";
 import FeaturedDentistsSection from "@/features/patients/components/FeaturedDentistSection";
-import TestimonialsSection from "@/features/patients/components/TestimonialsSection";
 import CallToActionSection from "@/features/patients/components/CallToAction";
 import FooterSection from "@/features/patients/components/FooterSection";
 import { useDebounce } from "@/features/patients/hooks/useDebounce";
@@ -87,16 +86,10 @@ export const PatientsLanding = () => {
                     <EmptyState hasSearched={showResults} />
                 )}
 
-                <div className="mt-16 flex flex-wrap items-center justify-center gap-6 text-xs text-muted-foreground">
-                    <span>🔒 HIPAA Compliant</span>
-                    <span>⭐ 10,000+ Reviews</span>
-                    <span>✓ Licensed Dentists Only</span>
-                </div>
             </div>
 
             <HowItWorksSection />
             <FeaturedDentistsSection />
-            <TestimonialsSection />
             <CallToActionSection />
             <FooterSection />
         </div>
