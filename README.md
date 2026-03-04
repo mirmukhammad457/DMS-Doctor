@@ -5,7 +5,8 @@ Frontend application for the Dentist Management System.
 The project is built with a modern React stack, focusing on scalability, clean architecture, and team collaboration.
 
 ## Tech Stack
-``` 
+
+```
 ● React + Vite
 ● TypeScript
 ● React Router DOM – routing
@@ -19,71 +20,83 @@ The project is built with a modern React stack, focusing on scalability, clean a
 ```
 
 ## Project Structure
+
 ```
-src/ 
-│ 
-├── components/       # Reusable UI components 
-│ 
-├── ui/               # ShadCN components 
-│   ├── layout/       # Layout components (Header, Sidebar) 
-│   └── common/       # Shared small components 
-│ 
-├── features/         # Feature-based architecture 
-│   ├── patients/ 
-│   └── appointments/ 
-│ 
-├── pages/            # Route-level pages 
-├── store/            # Zustand stores 
-├── hooks/            # Custom hooks 
-├── services/         # API services (axios instance) 
-├── utils/            # Helpers & utility functions 
-├── types/            # Global TypeScript types 
-│ 
-├── App.tsx 
-├── main.tsx 
+src/
+│
+├── components/       # Reusable UI components
+│
+├── ui/               # ShadCN components
+│   ├── layout/       # Layout components (Header, Sidebar)
+│   └── common/       # Shared small components
+│
+├── features/         # Feature-based architecture
+│   ├── patients/
+│   └── appointments/
+│
+├── pages/            # Route-level pages
+├── store/            # Zustand stores
+├── hooks/            # Custom hooks
+├── services/         # API services (axios instance)
+├── utils/            # Helpers & utility functions
+├── types/            # Global TypeScript types
+│
+├── App.tsx
+├── main.tsx
 └── index.css
 ```
 
 ## Architecture Principles
+
 ### Feature-Based Architecture
+
 Each business domain is isolated inside the features/ directory.
 Example:
-``` 
-features/patients/ 
-          ├── components/ 
-          ├── api/ 
+
+```
+features/patients/
+          ├── components/
+          ├── api/
           └── types.ts
 ```
+
 **This allows:**
+
 - Parallel team development
 - Better scalability
 - Fewer Git conflicts
-- Clear domain 
+- Clear domain
 
 ## API Layer
-```services/api.ts``` contains the base Axios instance (baseURL, interceptors, auth headers).
+
+`services/api.ts` contains the base Axios instance (baseURL, interceptors, auth headers).
 
 ## 🛠 Installation
+
 ```
-git clone <repo-url> 
-cd front-end 
-npm 
+git clone <repo-url>
+cd front-end
+npm
 ```
 
 ## Available Scripts
-```npm run dev``` Start development server.
-```npm run build``` Build project for production.
-```npm run lint``` Run ESLint for code quality checks.
-```npm run preview``` Preview production build locally.
-```npm run format``` It formats the entire project.
-```npm run lint:fix``` Automatically fixes fixable issues
+
+`npm run dev` Start development server.
+`npm run build` Build project for production.
+`npm run lint` Run ESLint for code quality checks.
+`npm run preview` Preview production build locally.
+`npm run format` It formats the entire project.
+`npm run lint:fix` Automatically fixes fixable issues
 
 ## Styling System
+
 **The project uses:**
+
 - Tailwind CSS for utility-first styling
 - ShadCN UI for consistent design system components
 
 ## Development Guidelines
+
 - Follow feature-based architecture
 - Keep components small and reusable
 - Do not mix server state and UI state
@@ -94,6 +107,7 @@ npm
 - Keep business logic out of UI components
 
 ## Team Collaboration Rules
+
 - Use feature branches
 - Follow project architecture strictly
 - Write clear commit messages
