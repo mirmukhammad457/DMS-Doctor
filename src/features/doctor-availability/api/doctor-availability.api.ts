@@ -1,0 +1,107 @@
+import { api } from "@/shared/api/axios";
+import { API_ENDPOINTS } from "@/shared/constants/api-endpoints";
+import type { BaseSuccessResponse } from "@/types/api.types";
+import type {
+    Day,
+    TimeSlot,
+    DoctorAvailability,
+    WeeklyAvailability,
+    CreateAvailabilityPayload,
+    UpdateAvailabilityPayload,
+} from "../types/doctor-availability.types";
+
+/**
+ * Helper to unwrap backend structure { slots: [...] } into flat array
+ */
+function unwrapAvailability(availability: Record<string, { slots: TimeSlot[] }>) {
+    if (!availability) return availability;
+    const transformed: WeeklyAvailability = {};
+    for (const [day, value] of Object.entries(availability)) {
+        transformed[day as Day] = value.slots;
+    }
+    return transformed;
+}
+
+/**
+ * Helper to wrap flat array into backend structure { slots: [...] }
+ */
+function wrapAvailability(availability: WeeklyAvailability) {
+    if (!availability) return availability;
+    const transformed: Record<string, { slots: Pick<TimeSlot, "start" | "end">[] }> = {};
+    for (const [day, slots] of Object.entries(availability)) {
+        if (slots) {
+            transformed[day] = {
+                slots: slots.map(({ start, end }) => ({ start, end })),
+            };
+        }
+    }
+    return transformed;
+}
+
+export async function getDoctorAvailability(
+    clinicId: string,
+    doctorId: string,
+): Promise<BaseSuccessResponse<DoctorAvailability | null>> {
+    const response = await api.get<BaseSuccessResponse<DoctorAvailability | null>>(
+        API_ENDPOINTS.DOCTOR_AVAILABILITY,
+        { params: { clinicId, doctorId } },
+    );
+
+    if (response.data.data?.weeklyAvailability) {
+        response.data.data.weeklyAvailability = unwrapAvailability(
+            response.data.data.weeklyAvailability as unknown as Record<
+                string,
+                { slots: TimeSlot[] }
+            >,
+        );
+    }
+
+    return response.data;
+}
+
+export async function createDoctorAvailability(
+    payload: CreateAvailabilityPayload,
+): Promise<BaseSuccessResponse<DoctorAvailability>> {
+    const response = await api.post<BaseSuccessResponse<DoctorAvailability>>(
+        API_ENDPOINTS.DOCTOR_AVAILABILITY,
+        {
+            ...payload,
+            weeklyAvailability: wrapAvailability(payload.weeklyAvailability),
+        },
+    );
+
+    if (response.data.data?.weeklyAvailability) {
+        response.data.data.weeklyAvailability = unwrapAvailability(
+            response.data.data.weeklyAvailability as unknown as Record<
+                string,
+                { slots: TimeSlot[] }
+            >,
+        );
+    }
+
+    return response.data;
+}
+
+export async function updateDoctorAvailability(
+    id: string,
+    payload: UpdateAvailabilityPayload,
+): Promise<BaseSuccessResponse<DoctorAvailability>> {
+    const response = await api.put<BaseSuccessResponse<DoctorAvailability>>(
+        `${API_ENDPOINTS.DOCTOR_AVAILABILITY}/${id}`,
+        {
+            ...payload,
+            weeklyAvailability: wrapAvailability(payload.weeklyAvailability),
+        },
+    );
+
+    if (response.data.data?.weeklyAvailability) {
+        response.data.data.weeklyAvailability = unwrapAvailability(
+            response.data.data.weeklyAvailability as unknown as Record<
+                string,
+                { slots: TimeSlot[] }
+            >,
+        );
+    }
+
+    return response.data;
+}
