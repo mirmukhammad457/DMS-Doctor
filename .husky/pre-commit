@@ -1,2 +1,2 @@
 #!/bin/sh
-cd dms-frontend && npm run lint
+npm run lint

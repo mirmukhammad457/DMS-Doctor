@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Plus, CalendarDays } from "lucide-react";
+import { Plus, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -36,17 +36,11 @@ export function AddAvailabilityDialog({
     existingAvailability,
     editSlot,
 }: AddAvailabilityDialogProps) {
-    const [selectedDays, setSelectedDays] = useState<Day[]>([]);
-    const [startTime, setStartTime] = useState("08:00");
-    const [endTime, setEndTime] = useState("09:00");
-
-    useEffect(() => {
-        if (open) {
-            setSelectedDays(editSlot ? [editSlot.day] : []);
-            setStartTime(editSlot?.slot.start ?? "08:00");
-            setEndTime(editSlot?.slot.end ?? "09:00");
-        }
-    }, [open, editSlot]);
+    const [selectedDays, setSelectedDays] = useState<Day[]>(
+        editSlot ? [editSlot.day] : [],
+    );
+    const [startTime, setStartTime] = useState(editSlot?.slot.start ?? "08:00");
+    const [endTime, setEndTime] = useState(editSlot?.slot.end ?? "09:00");
 
     function toggleDay(day: Day) {
         if (editSlot) return;
@@ -93,7 +87,7 @@ export function AddAvailabilityDialog({
     }
 
     function handleClose() {
-        setSelectedDays(editSlot ? [editSlot.day] : []);
+        setSelectedDays([]);
         setStartTime("08:00");
         setEndTime("09:00");
         onClose();

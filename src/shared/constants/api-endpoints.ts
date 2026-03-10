@@ -5,4 +5,7 @@ export const API_ENDPOINTS = {
     USER_ME: "/users/me",
     DOCTOR_AVAILABILITY: "/doctor-availability",
     USERS: "/users",
+    TREATMENTS: "/treatments",
+    APPOINTMENTS: "/appointments",
+    PROCEDURES: "/procedures",
 };

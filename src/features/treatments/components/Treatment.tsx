@@ -1,0 +1,109 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import TeethDiagram from "./TeethDiagram";
+import ProcedureSelector from "./ProcedureSelector";
+import TreatmentActionCard from "./TreatmentActionCard";
+import TreatmentHistoryTable from "./TreatmentHistoryTable";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+    useAppointment,
+    useCreateTreatment,
+    usePatientTreatmentHistory,
+    useProcedures,
+    useTreatedTeeth,
+} from "../hooks/useTreatments";
+import { TreatmentHeader } from "./TreatmentHeader";
+import { useParams } from "react-router-dom";
+import type { Procedure } from "@/types/dental.types";
+
+export default function Treatment() {
+    const { appointmentId } = useParams();
+
+    const [selectedTooth, setSelectedTooth] = useState<number | null>(null);
+    const [selectedProcedure, setSelectedProcedure] = useState<Procedure | null>(null);
+
+    const { data: procedures = [], isLoading: procLoading } = useProcedures();
+
+    const { data: allTreatments = [], isLoading: patientTreatLoading } = usePatientTreatmentHistory(
+        appointmentId!,
+    );
+    const { data: appointment } = useAppointment(appointmentId!);
+
+    const treatedTeeth = useTreatedTeeth(appointmentId!);
+    const createTreatment = useCreateTreatment();
+
+    const handleCancel = () => {
+        setSelectedTooth(null);
+        setSelectedProcedure(null);
+    };
+
+    const handleConfirm = () => {
+        if (!selectedTooth || !selectedProcedure) return;
+
+        createTreatment.mutate(
+            {
+                appointmentId: appointmentId!,
+                procedureId: selectedProcedure.id,
+                toothNumber: selectedTooth,
+            },
+            {
+                onSuccess: () => {
+                    toast.success("Treatment recorded", {
+                        description: `Tooth #${selectedTooth} — ${selectedProcedure.name}`,
+                    });
+                    handleCancel();
+                },
+                onError: () => {
+                    toast.error("Failed to record treatment");
+                },
+            },
+        );
+    };
+
+    return (
+        <div className="min-h-screen bg-emerald-100/10">
+            <TreatmentHeader
+                appointmentId={appointmentId ?? ""}
+                patientName={appointment?.patientFirstName ?? ""}
+                patientLastName={appointment?.patientLastName ?? ""}
+                appointmentDate={appointment?.appointmentDate ?? ""}
+            />
+
+            <main className="max-w-[1100px] mx-auto pr-2 pl-10 py-2 space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_620px] gap-2 space-x-10 items-start">
+                    <TeethDiagram
+                        selectedTooth={selectedTooth}
+                        treatedTeeth={treatedTeeth}
+                        onSelectTooth={setSelectedTooth}
+                    />
+
+                    <div className="space-y-4 animate-fade-in-up-delay-1">
+                        <Card className="shadow-card border-border rounded-2xl overflow-visible">
+                            <CardContent className="pt-5 pb-5 space-y-3">
+                                <p className="font-heading font-semibold text-sm">
+                                    Select Procedure
+                                </p>
+                                <ProcedureSelector
+                                    procedures={procedures}
+                                    selected={selectedProcedure}
+                                    onSelect={setSelectedProcedure}
+                                    isLoading={procLoading}
+                                />
+                            </CardContent>
+                        </Card>
+
+                        <TreatmentActionCard
+                            selectedTooth={selectedTooth}
+                            selectedProcedure={selectedProcedure}
+                            onCancel={handleCancel}
+                            onConfirm={handleConfirm}
+                            isSubmitting={createTreatment.isPending}
+                        />
+                    </div>
+                </div>
+
+                <TreatmentHistoryTable treatments={allTreatments} isLoading={patientTreatLoading} />
+            </main>
+        </div>
+    );
+}
