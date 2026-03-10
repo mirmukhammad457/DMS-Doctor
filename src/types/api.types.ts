@@ -15,6 +15,5 @@ export type BaseSuccessResponse<T, K = Record<string, unknown>> = {
 
 export type BaseErrorResponse = {
     message: string;
-    statusCode: number;
-    error?: string;
+    path: string;
 };

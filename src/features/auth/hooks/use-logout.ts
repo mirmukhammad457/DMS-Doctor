@@ -4,13 +4,13 @@ import type { AxiosError } from "axios";
 import { toast } from "sonner";
 import { logout } from "@/features/auth/api/logout.api";
 import { ROUTES } from "@/shared/constants/routes";
-import type { ApiError } from "@/types/api-error.types";
+import type { BaseErrorResponse } from "@/types/api.types";
 
 export const useLogout = () => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
 
-    return useMutation<void, AxiosError<ApiError>>({
+    return useMutation<void, AxiosError<BaseErrorResponse>>({
         mutationFn: logout,
         onSuccess: () => {
             queryClient.removeQueries();

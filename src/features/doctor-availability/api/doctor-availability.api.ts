@@ -10,6 +10,12 @@ import type {
     UpdateAvailabilityPayload,
 } from "../types/doctor-availability.types";
 
+/** Shape the backend actually returns (slots wrapped in { slots: [...] }) */
+type RawWeeklyAvailability = Record<string, { slots: TimeSlot[] }>;
+type RawDoctorAvailability = Omit<DoctorAvailability, "weeklyAvailability"> & {
+    weeklyAvailability: RawWeeklyAvailability;
+};
+
 /**
  * Helper to unwrap backend structure { slots: [...] } into flat array
  */
@@ -42,27 +48,26 @@ export async function getDoctorAvailability(
     clinicId: string,
     doctorId: string,
 ): Promise<BaseSuccessResponse<DoctorAvailability | null>> {
-    const response = await api.get<BaseSuccessResponse<DoctorAvailability | null>>(
+    const response = await api.get<BaseSuccessResponse<RawDoctorAvailability | null>>(
         API_ENDPOINTS.DOCTOR_AVAILABILITY,
         { params: { clinicId, doctorId } },
     );
 
-    if (response.data.data?.weeklyAvailability) {
-        response.data.data.weeklyAvailability = unwrapAvailability(
-            response.data.data.weeklyAvailability as unknown as Record<
-                string,
-                { slots: TimeSlot[] }
-            >,
-        );
-    }
+    if (!response.data.data) return response.data as BaseSuccessResponse<null>;
 
-    return response.data;
+    return {
+        ...response.data,
+        data: {
+            ...response.data.data,
+            weeklyAvailability: unwrapAvailability(response.data.data.weeklyAvailability),
+        },
+    };
 }
 
 export async function createDoctorAvailability(
     payload: CreateAvailabilityPayload,
 ): Promise<BaseSuccessResponse<DoctorAvailability>> {
-    const response = await api.post<BaseSuccessResponse<DoctorAvailability>>(
+    const response = await api.post<BaseSuccessResponse<RawDoctorAvailability>>(
         API_ENDPOINTS.DOCTOR_AVAILABILITY,
         {
             ...payload,
@@ -70,23 +75,20 @@ export async function createDoctorAvailability(
         },
     );
 
-    if (response.data.data?.weeklyAvailability) {
-        response.data.data.weeklyAvailability = unwrapAvailability(
-            response.data.data.weeklyAvailability as unknown as Record<
-                string,
-                { slots: TimeSlot[] }
-            >,
-        );
-    }
-
-    return response.data;
+    return {
+        ...response.data,
+        data: {
+            ...response.data.data,
+            weeklyAvailability: unwrapAvailability(response.data.data.weeklyAvailability),
+        },
+    };
 }
 
 export async function updateDoctorAvailability(
     id: string,
     payload: UpdateAvailabilityPayload,
 ): Promise<BaseSuccessResponse<DoctorAvailability>> {
-    const response = await api.put<BaseSuccessResponse<DoctorAvailability>>(
+    const response = await api.put<BaseSuccessResponse<RawDoctorAvailability>>(
         `${API_ENDPOINTS.DOCTOR_AVAILABILITY}/${id}`,
         {
             ...payload,
@@ -94,14 +96,11 @@ export async function updateDoctorAvailability(
         },
     );
 
-    if (response.data.data?.weeklyAvailability) {
-        response.data.data.weeklyAvailability = unwrapAvailability(
-            response.data.data.weeklyAvailability as unknown as Record<
-                string,
-                { slots: TimeSlot[] }
-            >,
-        );
-    }
-
-    return response.data;
+    return {
+        ...response.data,
+        data: {
+            ...response.data.data,
+            weeklyAvailability: unwrapAvailability(response.data.data.weeklyAvailability),
+        },
+    };
 }

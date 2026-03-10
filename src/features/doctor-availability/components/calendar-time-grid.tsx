@@ -1,14 +1,7 @@
 import { Clock } from "lucide-react";
 import { motion } from "framer-motion";
-import {
-    HOUR_START,
-    TOTAL_HOURS,
-    ROW_HEIGHT_PX,
-    DAYS_OF_WEEK,
-    slotColor,
-    slotTop,
-    slotHeight,
-} from "../constants/calendar";
+import { HOUR_START, TOTAL_HOURS, ROW_HEIGHT_PX, DAYS_OF_WEEK } from "../constants/calendar";
+import { slotColor, slotTop, slotHeight } from "../utils/calendar.utils";
 import type { Day, TimeSlot, WeeklyAvailability } from "../types/doctor-availability.types";
 
 interface CalendarTimeGridProps {

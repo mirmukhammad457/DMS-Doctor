@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type DateTime } from "luxon";
 import { Button } from "@/components/ui/button";
-import { fmtRange } from "../constants/calendar";
+import { fmtRange } from "../utils/calendar.utils";
 
 interface CalendarToolbarProps {
     monday: DateTime;
