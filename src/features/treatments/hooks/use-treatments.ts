@@ -49,7 +49,8 @@ export const useUpdateTreatment = () => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: ({ id, payload }: { id: string; payload: UpdateTreatmentDto }) => updateTreatment(id, payload),
+        mutationFn: ({ id, payload }: { id: string; payload: UpdateTreatmentDto }) =>
+            updateTreatment(id, payload),
 
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["treatments"] });

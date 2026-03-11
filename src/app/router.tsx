@@ -5,7 +5,7 @@ import { ROUTES } from "@/shared/constants/routes";
 import { AppLayout } from "@/components/app-layout";
 import { DoctorAvailabilityPage } from "@/pages/doctor-availability-page";
 import { DashboardPage } from "@/pages/Dashboard";
-import { TreatmentPage } from "@/pages/Treatment";
+import { TreatmentPage } from "@/pages/treatment-page";
 
 export const router = createBrowserRouter([
     {

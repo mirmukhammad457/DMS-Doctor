@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import TeethDiagram from "./TeethDiagram";
-import ProcedureSelector from "./ProcedureSelector";
-import TreatmentActionCard from "./TreatmentActionCard";
-import TreatmentHistoryTable from "./TreatmentHistoryTable";
+import TeethDiagram from "./teeth-diagram";
+import ProcedureSelector from "./procedure-selector";
+import TreatmentActionCard from "./treatment-action-card";
+import TreatmentHistoryTable from "./treatment-history-table";
 import { Card, CardContent } from "@/components/ui/card";
 import {
     useAppointment,
@@ -11,8 +11,8 @@ import {
     usePatientTreatmentHistory,
     useProcedures,
     useTreatedTeeth,
-} from "../hooks/useTreatments";
-import { TreatmentHeader } from "./TreatmentHeader";
+} from "../hooks/use-treatments";
+import { TreatmentHeader } from "./treatment-header";
 import { useParams } from "react-router-dom";
 import type { Procedure } from "@/types/dental.types";
 
