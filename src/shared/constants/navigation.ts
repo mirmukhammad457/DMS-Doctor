@@ -1,4 +1,4 @@
-import { LayoutDashboard, CalendarDays } from "lucide-react";
+import { LayoutDashboard, CalendarDays, CalendarClock } from "lucide-react";
 import { ROUTES } from "@/shared/constants/routes";
 import type { LucideIcon } from "lucide-react";
 
@@ -13,6 +13,11 @@ export const NAV_ITEMS: NavItem[] = [
         title: "Dashboard",
         path: ROUTES.ROOT,
         icon: LayoutDashboard,
+    },
+    {
+        title: "Appointments",
+        path: ROUTES.APPOINTMENTS,
+        icon: CalendarClock,
     },
     {
         title: "Doctor Availability",
