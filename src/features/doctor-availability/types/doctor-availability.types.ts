@@ -23,7 +23,7 @@ export type DoctorAvailability = {
     id: string;
     doctorId: string;
     clinicId: string;
-    weeklyAvailability: ServerWeeklyAvailability;
+    weeklyAvailability: WeeklyAvailability;
     createdDate: string;
     updatedDate: string;
 };

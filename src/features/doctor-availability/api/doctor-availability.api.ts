@@ -4,14 +4,16 @@ import type { BaseSuccessResponse } from "@/types/api.types";
 import type {
     Day,
     TimeSlot,
+    ServerTimeSlot,
     DoctorAvailability,
     WeeklyAvailability,
+    ServerWeeklyAvailability,
     CreateAvailabilityPayload,
     UpdateAvailabilityPayload,
 } from "../types/doctor-availability.types";
 
 /** Shape the backend actually returns (slots wrapped in { slots: [...] }) */
-type RawWeeklyAvailability = Record<string, { slots: TimeSlot[] }>;
+type RawWeeklyAvailability = Record<string, { slots: ServerTimeSlot[] }>;
 type RawDoctorAvailability = Omit<DoctorAvailability, "weeklyAvailability"> & {
     weeklyAvailability: RawWeeklyAvailability;
 };
@@ -19,11 +21,18 @@ type RawDoctorAvailability = Omit<DoctorAvailability, "weeklyAvailability"> & {
 /**
  * Helper to unwrap backend structure { slots: [...] } into flat array
  */
-function unwrapAvailability(availability: Record<string, { slots: TimeSlot[] }>) {
-    if (!availability) return availability;
+function unwrapAvailability(
+    availability: Record<string, { slots: ServerTimeSlot[] }>,
+): WeeklyAvailability {
+    if (!availability) return {};
     const transformed: WeeklyAvailability = {};
     for (const [day, value] of Object.entries(availability)) {
-        transformed[day as Day] = value.slots;
+        transformed[day as Day] = value.slots.map(
+            (slot): TimeSlot => ({
+                ...slot,
+                id: crypto.randomUUID(),
+            }),
+        );
     }
     return transformed;
 }
@@ -31,9 +40,9 @@ function unwrapAvailability(availability: Record<string, { slots: TimeSlot[] }>)
 /**
  * Helper to wrap flat array into backend structure { slots: [...] }
  */
-function wrapAvailability(availability: WeeklyAvailability) {
+function wrapAvailability(availability: ServerWeeklyAvailability) {
     if (!availability) return availability;
-    const transformed: Record<string, { slots: Pick<TimeSlot, "start" | "end">[] }> = {};
+    const transformed: Record<string, { slots: Pick<ServerTimeSlot, "start" | "end">[] }> = {};
     for (const [day, slots] of Object.entries(availability)) {
         if (slots) {
             transformed[day] = {
