@@ -1,16 +1,42 @@
-import { Calendar, User } from "lucide-react";
+import { Calendar, User, CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+    DialogClose,
+} from "@/components/ui/dialog";
+import { useState } from "react";
+import type { AppointmentStatus } from "@/features/appointments/types/appointment.types";
 
 export const TreatmentHeader = ({
     appointmentId,
     patientName,
     patientLastName,
     appointmentDate,
+    status,
+    onComplete,
+    isCompleting = false,
 }: {
     appointmentId: string;
     patientName: string;
     patientLastName: string;
     appointmentDate: string;
+    status?: AppointmentStatus;
+    onComplete?: () => void;
+    isCompleting?: boolean;
 }) => {
+    const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+
+    const handleConfirmComplete = () => {
+        onComplete?.();
+        setIsConfirmOpen(false);
+    };
+
     return (
         <header className="border-b border-border bg-card">
             <div className="max-w-[1100px] mx-auto px-6 py-4 flex items-center justify-between">
@@ -39,6 +65,53 @@ export const TreatmentHeader = ({
                             {patientName} {patientLastName}
                         </span>
                     </div>
+
+                    {status && onComplete && (
+                        <div className="flex items-center gap-2">
+                            {status === "DONE" ? (
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    disabled
+                                    className="bg-green-50 text-green-700 border-green-200"
+                                >
+                                    <CheckCircle2 className="w-4 h-4 mr-2" />
+                                    Completed
+                                </Button>
+                            ) : (
+                                <Dialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
+                                    <DialogTrigger asChild>
+                                        <Button variant="default" size="sm" disabled={isCompleting}>
+                                            Complete Treatment
+                                        </Button>
+                                    </DialogTrigger>
+                                    <DialogContent>
+                                        <DialogHeader>
+                                            <DialogTitle>Complete Treatment?</DialogTitle>
+                                            <DialogDescription>
+                                                This will mark the appointment as done and disable
+                                                further edits. Are you sure?
+                                            </DialogDescription>
+                                        </DialogHeader>
+                                        <DialogFooter>
+                                            <DialogClose asChild>
+                                                <Button variant="outline">Cancel</Button>
+                                            </DialogClose>
+                                            <Button
+                                                variant="default"
+                                                onClick={handleConfirmComplete}
+                                                disabled={isCompleting}
+                                            >
+                                                {isCompleting
+                                                    ? "Completing..."
+                                                    : "Confirm Completion"}
+                                            </Button>
+                                        </DialogFooter>
+                                    </DialogContent>
+                                </Dialog>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         </header>

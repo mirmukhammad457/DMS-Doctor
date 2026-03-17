@@ -18,6 +18,7 @@ interface ProcedureSelectorProps {
     selected: Procedure | null;
     onSelect: (procedure: Procedure) => void;
     isLoading?: boolean;
+    disabled?: boolean;
 }
 
 export default function ProcedureSelector({
@@ -25,6 +26,7 @@ export default function ProcedureSelector({
     selected,
     onSelect,
     isLoading,
+    disabled = false,
 }: ProcedureSelectorProps) {
     const [open, setOpen] = useState(false);
 
@@ -35,6 +37,7 @@ export default function ProcedureSelector({
                     variant="outline"
                     role="combobox"
                     aria-expanded={open}
+                    disabled={disabled}
                     className="w-full justify-between h-11 rounded-lg border-border font-body text-sm hover:border-card-hover-border transition-colors"
                 >
                     {isLoading
