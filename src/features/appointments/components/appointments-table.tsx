@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import {
     Table,
     TableBody,
@@ -19,6 +20,7 @@ interface AppointmentsTableProps {
 }
 
 export function AppointmentsTable({ appointments, onSelect }: AppointmentsTableProps) {
+    const navigate = useNavigate();
     if (appointments.length === 0) {
         return (
             <motion.div
@@ -71,6 +73,7 @@ export function AppointmentsTable({ appointments, onSelect }: AppointmentsTableP
                             const badge = STATUS_BADGE[appt.status];
                             const isPending = appt.status === "PENDING";
                             const isConfirmed = appt.status === "CONFIRMED";
+                            const isDone = appt.status === "DONE";
 
                             return (
                                 <motion.tr
@@ -163,9 +166,35 @@ export function AppointmentsTable({ appointments, onSelect }: AppointmentsTableP
                                                     >
                                                         View
                                                     </Button>
-                                                    <Button size="sm" variant="default">
+                                                    <Button
+                                                        size="sm"
+                                                        variant="default"
+                                                        onClick={() =>
+                                                            navigate(`/treatments/${appt.id}`)
+                                                        }
+                                                    >
                                                         <Stethoscope className="h-3.5 w-3.5" />
                                                         Start Treatment
+                                                    </Button>
+                                                </>
+                                            ) : isDone ? (
+                                                <>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        onClick={() => onSelect(appt)}
+                                                    >
+                                                        View
+                                                    </Button>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="secondary"
+                                                        onClick={() =>
+                                                            navigate(`/treatments/${appt.id}`)
+                                                        }
+                                                    >
+                                                        <Stethoscope className="h-3.5 w-3.5" />
+                                                        Treatment history
                                                     </Button>
                                                 </>
                                             ) : (
