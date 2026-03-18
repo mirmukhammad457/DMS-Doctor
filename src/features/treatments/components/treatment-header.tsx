@@ -27,14 +27,24 @@ export const TreatmentHeader = ({
     patientLastName: string;
     appointmentDate: string;
     status?: AppointmentStatus;
-    onComplete?: () => void;
+    onComplete?: () => void | Promise<void>;
     isCompleting?: boolean;
 }) => {
     const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-    const handleConfirmComplete = () => {
-        onComplete?.();
-        setIsConfirmOpen(false);
+    const handleConfirmComplete = async () => {
+        if (!onComplete) {
+            return;
+        }
+
+        try {
+            await onComplete();
+            setIsConfirmOpen(false);
+        } catch (error) {
+            // Keep dialog open on error; parent can handle error display.
+            // Optionally log the error for debugging purposes.
+            // console.error("Failed to complete treatment:", error);
+        }
     };
 
     return (
