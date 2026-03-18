@@ -115,7 +115,6 @@ export default function Treatment() {
                                             selected={selectedProcedure}
                                             onSelect={setSelectedProcedure}
                                             isLoading={procLoading}
-                                            disabled={isDone}
                                         />
                                     </CardContent>
                                 </Card>
