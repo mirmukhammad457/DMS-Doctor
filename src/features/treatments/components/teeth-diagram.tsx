@@ -7,6 +7,7 @@ interface TeethDiagramProps {
     selectedTooth: number | null;
     treatedTeeth: Set<number>;
     onSelectTooth: (tooth: number) => void;
+    readOnly?: boolean;
 }
 
 const universalToFdi: Record<number, number> = {
@@ -53,6 +54,7 @@ export default function TeethDiagram({
     selectedTooth,
     treatedTeeth,
     onSelectTooth,
+    readOnly = false,
 }: TeethDiagramProps) {
     const defaultSelected = useMemo(() => {
         const ids: string[] = [];
@@ -94,7 +96,7 @@ export default function TeethDiagram({
     );
 
     return (
-        <Card className="shadow-card border-border rounded-2xl animate-fade-in-up">
+        <Card className="shadow-card border-border rounded-2xl">
             <CardHeader className="pb-1">
                 <CardTitle className="font-heading text-lg flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary inline-block" />
@@ -116,7 +118,11 @@ export default function TeethDiagram({
                 </div>
             </CardHeader>
             <CardContent className="pt-0 pb-3">
-                <div className="w-full max-w-[280px] mx-auto">
+                <div
+                    className={`w-full max-w-[280px] mx-auto ${
+                        readOnly ? "pointer-events-none opacity-60" : ""
+                    }`}
+                >
                     <Odontogram
                         onChange={handleChange}
                         defaultSelected={defaultSelected}

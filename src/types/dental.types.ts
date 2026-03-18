@@ -1,3 +1,5 @@
+import type { AppointmentStatus } from "@/features/appointments/types/appointment.types";
+
 export interface Procedure {
     id: number;
     name: string;
@@ -12,13 +14,14 @@ export interface Treatment {
     procedure: Procedure;
 }
 
-export type UpdateTreatment = Partial<Treatment> 
+export type UpdateTreatment = Partial<Treatment>;
 
 export interface Appointment {
     id: string;
     patientFirstName: string;
     patientLastName: string;
     appointmentDate: string;
+    status: AppointmentStatus;
 }
 
 export type ToothStatus = "default" | "selected" | "treated";
