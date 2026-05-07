@@ -43,7 +43,7 @@ export const TreatmentHeader = ({
         } catch (error) {
             // Keep dialog open on error; parent can handle error display.
             // Optionally log the error for debugging purposes.
-            // console.error("Failed to complete treatment:", error);
+            console.error("Failed to complete treatment:", error);
         }
     };
 
